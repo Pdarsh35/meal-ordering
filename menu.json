@@ -1,0 +1,20 @@
+[
+  {
+    "Day": "Monday",
+    "Service": "Lunch",
+    "Station": "Grill",
+    "MenuItem": "Chicken Burger"
+  },
+  {
+    "Day": "Monday",
+    "Service": "Lunch",
+    "Station": "Grill",
+    "MenuItem": "Beef Burger"
+  },
+  {
+    "Day": "Monday",
+    "Service": "Lunch",
+    "Station": "Pizza",
+    "MenuItem": "Margherita"
+  }
+]
