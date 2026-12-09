@@ -1,20 +1,26 @@
 [
   {
-    "Day": "Monday",
+    "StartDate": "2026-12-07",
+    "EndDate": "2026-12-27",
+    "Day": "Wednesday",
+    "Service": "Dinner",
+    "Station": "Grill",
+    "MenuItem": "Steak Pie"
+  },
+  {
+    "StartDate": "2026-12-07",
+    "EndDate": "2026-12-27",
+    "Day": "Wednesday",
+    "Service": "Dinner",
+    "Station": "Pizza",
+    "MenuItem": "Pepperoni Pizza"
+  },
+  {
+    "StartDate": "2026-12-07",
+    "EndDate": "2026-12-27",
+    "Day": "Thursday",
     "Service": "Lunch",
     "Station": "Grill",
     "MenuItem": "Chicken Burger"
-  },
-  {
-    "Day": "Monday",
-    "Service": "Lunch",
-    "Station": "Grill",
-    "MenuItem": "Beef Burger"
-  },
-  {
-    "Day": "Monday",
-    "Service": "Lunch",
-    "Station": "Pizza",
-    "MenuItem": "Margherita"
   }
 ]
