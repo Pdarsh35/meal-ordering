@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RSME Meal Ordering</title>
+    <style>
+        body{
+            font-family:Arial;
+            max-width:600px;
+            margin:auto;
+            padding:20px;
+        }
+
+        select,input{
+            width:100%;
+            padding:10px;
+            margin:10px 0;
+        }
+
+        button{
+            width:100%;
+            padding:15px;
+            background:#0078d4;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Meal Ordering</h1>
+
+<input type="text" id="name" placeholder="Enter Your Name">
+
+<select id="meal">
+    <option>Lunch</option>
+    <option>Dinner</option>
+</select>
+
+<select id="station">
+    <option>Grill</option>
+    <option>Pizza</option>
+    <option>Curry</option>
+    <option>Asian</option>
+    <option>Healthy</option>
+</select>
+
+<select id="item">
+    <option>Chicken Burger</option>
+    <option>Beef Burger</option>
+</select>
+
+<button onclick="submitOrder()">
+Submit
+</button>
+
+<script>
+
+function submitOrder(){
+
+    alert("Order Submitted");
+
+}
+
+</script>
+
+</body>
+</html>
