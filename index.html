@@ -6,17 +6,17 @@
 
     <style>
         body {
-            font-family: Arial;
+            font-family: Arial, sans-serif;
             max-width: 600px;
             margin: auto;
             padding: 20px;
         }
 
-        select,
         input {
             width: 100%;
             padding: 10px;
-            margin: 10px 0;
+            margin-bottom: 20px;
+            box-sizing: border-box;
         }
 
         button {
@@ -26,6 +26,17 @@
             color: white;
             border: none;
             cursor: pointer;
+            font-size: 16px;
+        }
+
+        h3 {
+            margin-top: 25px;
+            color: #0078d4;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
         }
     </style>
 </head>
@@ -34,7 +45,15 @@
 
     <h1>Today's Menu</h1>
 
+    <input type="text"
+           id="customerName"
+           placeholder="Enter Your Name">
+
     <div id="menu"></div>
+
+    <button onclick="submitOrder()">
+        Submit Order
+    </button>
 
     <script>
 
@@ -67,6 +86,8 @@
 
                     let html = `<h2>${activeService} Ordering</h2>`;
 
+                    let currentStation = "";
+
                     data.forEach(item => {
 
                         const startDate = new Date(item.StartDate);
@@ -79,11 +100,21 @@
                             item.Service === activeService
                         ) {
 
+                            if (currentStation !== item.Station) {
+
+                                currentStation = item.Station;
+
+                                html += `<h3>${currentStation}</h3>`;
+                            }
+
                             html += `
-                                <p>
-                                    <b>${item.Station}</b><br>
+                                <label>
+                                    <input
+                                        type="checkbox"
+                                        class="menuItem"
+                                        value="${item.MenuItem}">
                                     ${item.MenuItem}
-                                </p>
+                                </label>
                             `;
                         }
 
@@ -92,6 +123,29 @@
                     document.getElementById('menu').innerHTML = html;
 
                 });
+
+        }
+
+        function submitOrder() {
+
+            const name =
+                document.getElementById("customerName").value;
+
+            const selectedItems = [];
+
+            document
+                .querySelectorAll(".menuItem:checked")
+                .forEach(item => {
+
+                    selectedItems.push(item.value);
+
+                });
+
+            alert(
+                "Name: " + name +
+                "\n\nItems:\n" +
+                selectedItems.join("\n")
+            );
 
         }
 
