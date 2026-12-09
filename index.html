@@ -31,7 +31,45 @@
 <h1>Today's Menu</h1>
 
 <div id="menu"></div>
+<script>
 
+const today = new Date();
+
+const dayName = today.toLocaleDateString('en-GB', {
+    weekday: 'long'
+});
+
+fetch('menu.json')
+.then(response => response.json())
+.then(data => {
+
+    let html = '';
+
+    data.forEach(item => {
+
+        const startDate = new Date(item.StartDate);
+        const endDate = new Date(item.EndDate);
+
+        if (
+            today >= startDate &&
+            today <= endDate &&
+            item.Day === dayName
+        ) {
+
+            html += `
+                <p>
+                    <b>${item.Station}</b><br>
+                    ${item.MenuItem}
+                </p>
+            `;
+        }
+    });
+
+    document.getElementById('menu').innerHTML = html;
+
+});
+
+</script>
 <script>
 
 fetch('menu.json')
