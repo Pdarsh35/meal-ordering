@@ -26,7 +26,38 @@
         }
     </style>
 </head>
+<body>
 
+<h1>Today's Menu</h1>
+
+<div id="menu"></div>
+
+<script>
+
+fetch('menu.json')
+  .then(response => response.json())
+  .then(data => {
+
+      let html = '';
+
+      data.forEach(item => {
+
+          html += `
+              <p>
+                  <b>${item.Station}</b><br>
+                  ${item.MenuItem}
+              </p>
+          `;
+
+      });
+
+      document.getElementById('menu').innerHTML = html;
+
+  });
+
+</script>
+
+</body>
 <body>
 
 <h1>Meal Ordering</h1>
