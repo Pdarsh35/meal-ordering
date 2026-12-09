@@ -1,138 +1,102 @@
 <!DOCTYPE html>
 <html>
+
 <head>
     <title>RSME Meal Ordering</title>
+
     <style>
-        body{
-            font-family:Arial;
-            max-width:600px;
-            margin:auto;
-            padding:20px;
+        body {
+            font-family: Arial;
+            max-width: 600px;
+            margin: auto;
+            padding: 20px;
         }
 
-        select,input{
-            width:100%;
-            padding:10px;
-            margin:10px 0;
+        select,
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
         }
 
-        button{
-            width:100%;
-            padding:15px;
-            background:#0078d4;
-            color:white;
-            border:none;
-            cursor:pointer;
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #0078d4;
+            color: white;
+            border: none;
+            cursor: pointer;
         }
     </style>
 </head>
+
 <body>
 
-<h1>Today's Menu</h1>
+    <h1>Today's Menu</h1>
 
-<div id="menu"></div>
-<script>
+    <div id="menu"></div>
 
-const today = new Date();
+    <script>
 
-const dayName = today.toLocaleDateString('en-GB', {
-    weekday: 'long'
-});
+        const now = new Date();
 
-fetch('menu.json')
-.then(response => response.json())
-.then(data => {
+        const dayName = now.toLocaleDateString('en-GB', {
+            weekday: 'long'
+        });
 
-    let html = '';
+        const currentHour = now.getHours();
 
-    data.forEach(item => {
+        let activeService = "";
 
-        const startDate = new Date(item.StartDate);
-        const endDate = new Date(item.EndDate);
-
-        if (
-            today >= startDate &&
-            today <= endDate &&
-            item.Day === dayName
-        ) {
-
-            html += `
-                <p>
-                    <b>${item.Station}</b><br>
-                    ${item.MenuItem}
-                </p>
-            `;
+        if (currentHour < 12) {
+            activeService = "Lunch";
         }
-    });
+        else if (currentHour < 15) {
+            activeService = "Dinner";
+        }
+        else {
+            document.getElementById("menu").innerHTML =
+                "<h2>Ordering Closed</h2><p>Today's ordering has now ended.</p>";
+        }
 
-    document.getElementById('menu').innerHTML = html;
+        if (activeService !== "") {
 
-});
+            fetch('menu.json')
+                .then(response => response.json())
+                .then(data => {
 
-</script>
-<script>
+                    let html = `<h2>${activeService} Ordering</h2>`;
 
-fetch('menu.json')
-  .then(response => response.json())
-  .then(data => {
+                    data.forEach(item => {
 
-      let html = '';
+                        const startDate = new Date(item.StartDate);
+                        const endDate = new Date(item.EndDate);
 
-      data.forEach(item => {
+                        if (
+                            now >= startDate &&
+                            now <= endDate &&
+                            item.Day === dayName &&
+                            item.Service === activeService
+                        ) {
 
-          html += `
-              <p>
-                  <b>${item.Station}</b><br>
-                  ${item.MenuItem}
-              </p>
-          `;
+                            html += `
+                                <p>
+                                    <b>${item.Station}</b><br>
+                                    ${item.MenuItem}
+                                </p>
+                            `;
+                        }
 
-      });
+                    });
 
-      document.getElementById('menu').innerHTML = html;
+                    document.getElementById('menu').innerHTML = html;
 
-  });
+                });
 
-</script>
+        }
 
-</body>
-<body>
-
-<h1>Meal Ordering</h1>
-
-<input type="text" id="name" placeholder="Enter Your Name">
-
-<select id="meal">
-    <option>Lunch</option>
-    <option>Dinner</option>
-</select>
-
-<select id="station">
-    <option>Grill</option>
-    <option>Pizza</option>
-    <option>Curry</option>
-    <option>Asian</option>
-    <option>Healthy</option>
-</select>
-
-<select id="item">
-    <option>Chicken Burger</option>
-    <option>Beef Burger</option>
-</select>
-
-<button onclick="submitOrder()">
-Submit
-</button>
-
-<script>
-
-function submitOrder(){
-
-    alert("Order Submitted");
-
-}
-
-</script>
+    </script>
 
 </body>
+
 </html>
